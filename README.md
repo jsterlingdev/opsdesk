@@ -98,7 +98,7 @@ More detail: [architecture](docs/02-architecture.md), [data model](docs/03-data-
 Requirements: Node.js 20.9+ (24 recommended), npm. Python 3.10+ only for the diagnostic utility.
 
 ```powershell
-git clone <your-fork-url> opsdesk
+git clone https://github.com/jsterlingdev/opsdesk.git
 cd opsdesk
 npm install
 npm run dev
