@@ -1,3 +1,4 @@
+import "server-only";
 import { z } from "zod";
 import type { kbArticleSchema, kbArticleUpdateSchema } from "@/lib/schemas";
 import { slugify } from "@/lib/format";

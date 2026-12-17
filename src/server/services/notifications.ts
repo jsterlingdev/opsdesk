@@ -1,3 +1,4 @@
+import "server-only";
 import type { Notification, Role } from "@/lib/types";
 import { nowOf, type ServiceContext } from "@/server/context";
 

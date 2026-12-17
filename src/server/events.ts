@@ -1,3 +1,4 @@
+import "server-only";
 import type { AutomationEvent } from "@/lib/types";
 import type { ServiceContext } from "./context";
 

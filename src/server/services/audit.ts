@@ -1,3 +1,4 @@
+import "server-only";
 import type { AuditEntry } from "@/lib/types";
 import { nowOf, type ServiceContext } from "@/server/context";
 import type { Where } from "@/server/data/store";

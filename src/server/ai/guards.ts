@@ -1,3 +1,4 @@
+import "server-only";
 /**
  * Defensive helpers for text that reaches a model. These reduce risk; they are not the primary
  * control. The primary control is architectural: model output is data that cannot trigger actions.

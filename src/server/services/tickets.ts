@@ -1,3 +1,4 @@
+import "server-only";
 import type { TicketCreateInput, TicketQuery, TicketUpdateInput } from "@/lib/schemas";
 import { OPEN_STATUSES, isOpenStatus } from "@/lib/labels";
 import { computeSlaDue, slaState } from "@/lib/sla";

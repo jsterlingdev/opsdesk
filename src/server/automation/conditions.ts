@@ -1,3 +1,4 @@
+import "server-only";
 import type { Condition } from "@/lib/types";
 
 /** Resolves a dot path ("ticket.priority", "steps.install.status") against a plain object. */

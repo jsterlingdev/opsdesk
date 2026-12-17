@@ -1,3 +1,4 @@
+import "server-only";
 export type ErrorCode =
   | "validation_error"
   | "unauthenticated"

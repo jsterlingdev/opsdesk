@@ -208,6 +208,10 @@ describe("assets, diagnostics and assistant", () => {
     expect(ok.status).toBe(201);
     expect((await body(ok)).report.findings.length).toBeGreaterThan(0);
 
+    const stale = await importDiagnostic(req("/diagnostics/import", { method: "POST", body: { ...fresh, collectedAt: "2020-01-01T00:00:00Z", consent: { ...fresh.consent, grantedAt: "2020-01-01T00:00:00Z" } } }), noParams);
+    expect(stale.status).toBe(400);
+    expect((await body(stale)).error.issues[0].path).toBe("collectedAt");
+
     const refused = await importDiagnostic(req("/diagnostics/import", { method: "POST", body: { ...fresh, consent: { ...fresh.consent, granted: false } } }), noParams);
     expect(refused.status).toBe(400);
   });

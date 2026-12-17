@@ -1,7 +1,9 @@
+import "server-only";
 import { diagnosticReportSchema, type DiagnosticReportPayload } from "@/lib/diagnostic-schema";
 import type { AlertSeverity, Asset, AssetHealth, DiagnosticFinding } from "@/lib/types";
 import { nowOf, type ServiceContext } from "@/server/context";
 import { emit } from "@/server/events";
+import { HttpError } from "@/server/http/errors";
 import { audit } from "./audit";
 
 export interface HealthAssessment {
@@ -68,10 +70,21 @@ export function assessHealth(r: DiagnosticReportPayload): HealthAssessment {
   return { score, health, findings, systemDrive };
 }
 
+const MAX_REPORT_AGE_MS = 30 * 86_400_000;
+const MAX_CLOCK_SKEW_MS = 5 * 60_000;
+
 export async function importDiagnosticReport(ctx: ServiceContext, raw: unknown) {
   const report = diagnosticReportSchema.parse(raw);
+  const nowDate = nowOf(ctx);
+  // Stale or future-dated reports would drive alerts and workflows from data that no longer describes the device.
+  const ageMs = nowDate.getTime() - Date.parse(report.collectedAt);
+  if (ageMs > MAX_REPORT_AGE_MS || ageMs < -MAX_CLOCK_SKEW_MS || Date.parse(report.consent.grantedAt) > Date.parse(report.collectedAt) + MAX_CLOCK_SKEW_MS) {
+    throw new HttpError(400, "validation_error", "The request is invalid.", {
+      issues: [{ path: "collectedAt", message: "Report must be collected within the last 30 days, after consent, and not in the future." }],
+    });
+  }
   const assessment = assessHealth(report);
-  const now = nowOf(ctx).toISOString();
+  const now = nowDate.toISOString();
   const hostname = report.system.hostname.toUpperCase();
 
   let asset = (await ctx.store.assets.findOne({ name: hostname })) ?? (await ctx.store.assets.findOne({ name: report.system.hostname }));

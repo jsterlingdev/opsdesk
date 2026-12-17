@@ -1,3 +1,4 @@
+import "server-only";
 import type { Role } from "@/lib/types";
 
 const RANK: Record<Role, number> = { viewer: 0, technician: 1, admin: 2 };

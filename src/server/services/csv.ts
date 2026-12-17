@@ -1,3 +1,4 @@
+import "server-only";
 /** RFC 4180 CSV parsing (quoted fields, escaped quotes, CRLF) — enough for asset import without a dependency. */
 export function parseCsv(text: string): string[][] {
   const rows: string[][] = [];

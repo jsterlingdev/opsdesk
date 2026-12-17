@@ -1,3 +1,4 @@
+import "server-only";
 import type { z } from "zod";
 import { assetSchema, type AssetInput, type assetUpdateSchema } from "@/lib/schemas";
 import type { Asset } from "@/lib/types";

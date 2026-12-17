@@ -1,3 +1,4 @@
+import "server-only";
 /**
  * Token-bucket rate limiter. In-memory per server instance, which is adequate for a single
  * container or the demo. For multi-instance production, swap the Map for Redis/Upstash;

@@ -1,3 +1,4 @@
+import "server-only";
 import type { z } from "zod";
 import type { DiagnosticReport, KbArticle, Ticket, TicketComment } from "@/lib/types";
 import type { ServiceContext } from "@/server/context";

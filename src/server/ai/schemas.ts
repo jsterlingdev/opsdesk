@@ -1,3 +1,4 @@
+import "server-only";
 import { z } from "zod";
 import { TICKET_CATEGORIES, TICKET_PRIORITIES } from "@/lib/types";
 

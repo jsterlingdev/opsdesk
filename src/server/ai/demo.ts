@@ -1,3 +1,4 @@
+import "server-only";
 import type { KbArticle, TicketCategory, TicketPriority } from "@/lib/types";
 import { tokenize } from "@/server/text/similarity";
 import type { ClassifyOutput } from "./schemas";
@@ -55,6 +56,14 @@ export function demoClassify(title: string, description: string): ClassifyOutput
 }
 
 /** Pulls ordered steps out of a KB article's Markdown: numbered items first, then bullets. */
+/** Shortens text at a word boundary so step titles never end mid-word. */
+export function clipWords(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const space = cut.lastIndexOf(" ");
+  return `${(space > max * 0.5 ? cut.slice(0, space) : cut).replace(/[\s,;:]+$/, "")}…`;
+}
+
 export function extractSteps(article: KbArticle, max = 6): { title: string; detail: string }[] {
   const lines = article.body.split("\n");
   const out: { title: string; detail: string }[] = [];
@@ -66,8 +75,13 @@ export function extractSteps(article: KbArticle, max = 6): { title: string; deta
     if (!m) continue;
     const text = (m[2] ?? m[1])!.replace(/\*\*/g, "");
     if (text.length < 12) continue;
-    const [head, ...rest] = text.split(/\s+[—–-]\s+|:\s+/);
-    out.push({ title: (head ?? text).slice(0, 90), detail: rest.length ? rest.join(" — ") : section ? `From "${section}".` : "" });
+    let [head = text, ...rest] = text.split(/\s+[—–-]\s+|:\s+/);
+    if (!rest.length) {
+      // No explicit "title — detail" split: use the first sentence as the title, the remainder as detail.
+      const sentence = head.match(/^(.{12,}?[.!?])\s+(.+)$/);
+      if (sentence) [head, rest] = [sentence[1]!, [sentence[2]!]];
+    }
+    out.push({ title: clipWords(head, 90), detail: rest.length ? rest.join(" — ") : section ? `From "${section}".` : "" });
     if (out.length >= max) break;
   }
   return out;

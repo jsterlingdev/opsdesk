@@ -68,3 +68,22 @@ describe("demo AI provider", () => {
     expect(r.injectionSignals.length).toBeGreaterThan(0);
   });
 });
+
+describe("demo step extraction", () => {
+  it("never cuts step titles mid-word", async () => {
+    const { extractSteps, clipWords } = await import("@/server/ai/demo");
+    expect(clipWords("Docking stations and headsets often register several audio devices", 40)).toBe("Docking stations and headsets often…");
+    for (const article of buildSeedData().kbArticles) {
+      for (const step of extractSteps(article as never, 10)) {
+        expect(step.title.length).toBeLessThanOrEqual(90);
+        if (step.title.endsWith("…")) {
+          // The clipped title must stop at a word boundary of the full step text.
+          const kept = step.title.slice(0, -1);
+          const full = article.body.replace(/\*\*/g, "");
+          const next = full[full.indexOf(kept) + kept.length];
+          expect(next === undefined || /[\s,;:.)]/.test(next)).toBe(true);
+        }
+      }
+    }
+  });
+});

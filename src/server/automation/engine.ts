@@ -1,3 +1,4 @@
+import "server-only";
 import { z } from "zod";
 import type { AutomationEvent, LogLevel, Workflow, WorkflowRun } from "@/lib/types";
 import { canApproveRun } from "@/server/auth/permissions";

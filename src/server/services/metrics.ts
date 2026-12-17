@@ -1,3 +1,4 @@
+import "server-only";
 import { isOpenStatus } from "@/lib/labels";
 import { slaState } from "@/lib/sla";
 import type { AssetHealth, Ticket, TicketCategory, TicketPriority } from "@/lib/types";
