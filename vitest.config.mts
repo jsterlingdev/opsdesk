@@ -8,6 +8,7 @@ export default defineConfig({
     alias: [
       { find: /^@\//, replacement: r("./src/") },
       // `server-only` throws outside a React Server environment; tests run server code directly.
+      { find: /^next\/headers$/, replacement: r("./tests/support/next-headers.ts") },
       { find: /^server-only$/, replacement: r("./tests/support/empty.ts") },
     ],
   },

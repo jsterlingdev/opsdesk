@@ -45,8 +45,15 @@ export class RateLimiter {
 const g = globalThis as unknown as { __opsdeskLimiters?: Record<string, RateLimiter> };
 g.__opsdeskLimiters ??= {};
 
-export function limiter(name: "auth" | "ai" | "write" | "import"): RateLimiter {
-  const cfg = { auth: [5, 5], ai: [20, 20], write: [60, 60], import: [10, 10] }[name] as [number, number];
+// [burst capacity, refill per minute]. "auth" guards password sign-in (brute force); "demo" only
+// switches between public demo accounts, so it just needs to stop floods.
+export function limiter(name: "auth" | "demo" | "ai" | "write" | "import"): RateLimiter {
+  const cfg = { auth: [5, 5], demo: [30, 30], ai: [20, 20], write: [60, 60], import: [10, 10] }[name] as [number, number];
   g.__opsdeskLimiters![name] ??= new RateLimiter(cfg[0], cfg[1]);
   return g.__opsdeskLimiters![name]!;
+}
+
+/** Clears all buckets. Used by tests and the demo reset. */
+export function resetRateLimits(): void {
+  g.__opsdeskLimiters = {};
 }

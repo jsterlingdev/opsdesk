@@ -9,7 +9,7 @@ import { getStore } from "@/server/data";
 
 export const POST = route(async (req) => {
   if (env.dataMode !== "memory") throw notFound("Demo login");
-  enforceRateLimit("auth", `demo:${clientIp(req)}`);
+  enforceRateLimit("demo", clientIp(req));
   const { account } = await parseJson(req, demoLoginSchema);
   const store = await getStore();
   const profile = await store.profiles.get(DEMO_USERS[account]);
