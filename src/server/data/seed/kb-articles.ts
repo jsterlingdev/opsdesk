@@ -148,7 +148,7 @@ Document every step you tried in the ticket so the next technician does not repe
     slug: "slow-windows-pc-performance",
     title: "Slow Windows 10/11 computer: diagnosing performance problems",
     category: "Windows",
-    tags: ["windows", "performance", "slow", "disk", "memory", "startup"],
+    tags: ["windows", "performance", "slow", "laptop", "boot", "startup", "memory"],
     summary: "Identify whether CPU, memory, disk or startup load is the bottleneck, and fix it without reimaging.",
     body: `## Gather evidence before changing anything
 - Ask **when** it is slow: at sign-in, all day, or when a specific app is open.
@@ -260,7 +260,7 @@ Auto-mapped shared mailboxes that are very large slow down the whole profile. Co
     slug: "teams-audio-video-issues",
     title: "Microsoft Teams: audio, video and sign-in issues",
     category: "Microsoft 365",
-    tags: ["teams", "audio", "video", "camera", "microphone", "cache"],
+    tags: ["teams", "audio", "video", "camera", "microphone", "cache", "blank window"],
     summary: "Fix microphone, camera and 'can't sign in' problems in the Teams desktop client.",
     body: `## Audio and video
 1. In Teams: **Settings → Devices** — select the correct speaker, microphone and camera, then **Make a test call**.
@@ -312,7 +312,7 @@ Log maintenance on the printer's asset record (toner changes, fuser replacements
     slug: "pc-hardware-diagnostics",
     title: "PC hardware diagnostics: disks, memory, overheating",
     category: "Hardware",
-    tags: ["hardware", "disk", "smart", "memory", "overheating", "bsod"],
+    tags: ["hardware", "overheating", "shutdown", "bsod", "smart", "monitor", "dock"],
     summary: "Identify failing disks, bad memory and thermal problems before they cause data loss.",
     body: `## Disk health
 - \`Get-PhysicalDisk | Select FriendlyName, MediaType, HealthStatus, OperationalStatus\`
@@ -363,7 +363,7 @@ Check the warranty date on the asset record before ordering parts. In-warranty r
     slug: "account-lockout-resolution",
     title: "Account lockouts: unlocking and finding the source",
     category: "Identity & Security",
-    tags: ["account lockout", "active directory", "entra id", "password", "identity"],
+    tags: ["account lockout", "password reset", "forgot password", "active directory", "entra id"],
     summary: "Unlock locked accounts safely and find the device that keeps locking them out.",
     body: `## Unlock safely
 1. **Verify identity** using the help desk verification procedure (callback, manager confirmation or a verification code). Never unlock based on an email alone.
@@ -509,7 +509,7 @@ For involuntary departures, coordinate with HR so access is removed **during** t
     slug: "low-disk-space-remediation",
     title: "Low disk space remediation",
     category: "Windows",
-    tags: ["disk", "storage", "cleanup", "windows", "performance"],
+    tags: ["disk full", "low disk space", "storage", "cleanup", "windows"],
     summary: "Safely recover disk space on Windows endpoints and prevent recurrence.",
     body: `## Thresholds used by OpsDesk
 - **Warning**: system drive below 15% free.

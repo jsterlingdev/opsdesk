@@ -242,10 +242,12 @@ export function buildSeedData(now: Date = new Date()): SeedData {
     const window = SLA_POLICY[priority].resolutionMs;
 
     let status: TicketStatus;
-    if (ageDays > 6) status = r.chance(0.82) ? "closed" : r.chance(0.6) ? "resolved" : "pending";
-    else if (ageDays > 2) status = r.pick(["resolved", "resolved", "in_progress", "pending", "open"] as const);
+    if (ageDays > 6) status = r.chance(0.85) ? "closed" : r.chance(0.85) ? "resolved" : "pending";
+    else if (ageDays > 2) status = r.pick(["resolved", "resolved", "resolved", "closed", "pending", "in_progress"] as const);
     else status = r.pick(["new", "new", "open", "in_progress", "resolved"] as const);
 
+    // Most tickets that have outlived their SLA window were worked in time; a few stay open and breached.
+    if (status !== "resolved" && status !== "closed" && t0 - created > window && r.chance(priority === "critical" || priority === "high" ? 0.85 : 0.4)) status = "resolved";
     const resolved = status === "resolved" || status === "closed";
     // ~86% resolved inside SLA
     const resolveAfter = resolved ? (r.chance(0.86) ? window * (0.15 + r.next() * 0.8) : window * (1.05 + r.next() * 1.5)) : 0;

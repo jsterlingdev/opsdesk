@@ -1,0 +1,127 @@
+{
+  "schema": "opsdesk.diagnostic/v1",
+  "tool": {
+    "name": "opsdesk-diag",
+    "version": "1.0.0"
+  },
+  "collectedAt": "2026-12-16T09:12:44+00:00",
+  "consent": {
+    "granted": true,
+    "grantedAt": "2026-12-16T09:12:31+00:00",
+    "categories": [
+      "system",
+      "hardware",
+      "storage",
+      "network"
+    ]
+  },
+  "system": {
+    "hostname": "NW-LT-0107",
+    "os": {
+      "name": "Windows",
+      "version": "10.0.26100",
+      "release": "11",
+      "build": "26100",
+      "architecture": "AMD64"
+    },
+    "manufacturer": "Dell Inc.",
+    "model": "Latitude 5450",
+    "serialNumber": "7HX2K84",
+    "bootTime": "2026-11-12T07:58:02+00:00",
+    "uptimeSeconds": 2941482
+  },
+  "cpu": {
+    "model": "Intel(R) Core(TM) Ultra 5 135U",
+    "physicalCores": 12,
+    "logicalCores": 14,
+    "utilizationPercent": 37.5,
+    "frequencyMhz": 2100
+  },
+  "memory": {
+    "totalGb": 15.6,
+    "availableGb": 2.1,
+    "usedPercent": 86.5
+  },
+  "storage": [
+    {
+      "device": "C:\\",
+      "mountpoint": "C:\\",
+      "filesystem": "NTFS",
+      "totalGb": 475.8,
+      "freeGb": 31.9,
+      "usedPercent": 93.3,
+      "isSystem": true
+    }
+  ],
+  "gpu": [
+    {
+      "name": "Intel(R) Graphics",
+      "driverVersion": "32.0.101.6078",
+      "memoryGb": null
+    }
+  ],
+  "network": {
+    "interfaces": [
+      {
+        "name": "Wi-Fi",
+        "macAddress": "3C-21-9C-4A-77-10",
+        "ipv4": [
+          "10.20.14.87"
+        ],
+        "ipv6": [],
+        "isUp": true,
+        "speedMbps": 866
+      },
+      {
+        "name": "Ethernet",
+        "macAddress": "A4-BB-6D-01-C2-93",
+        "ipv4": [],
+        "ipv6": [],
+        "isUp": false,
+        "speedMbps": 0
+      }
+    ],
+    "dns": [
+      {
+        "host": "login.microsoftonline.com",
+        "resolved": true,
+        "addresses": [
+          "20.190.151.131"
+        ],
+        "ms": 18.4,
+        "error": null
+      },
+      {
+        "host": "intranet.northwind.example",
+        "resolved": false,
+        "addresses": [],
+        "ms": 2004.1,
+        "error": "Name or service not known"
+      }
+    ],
+    "connectivity": [
+      {
+        "host": "login.microsoftonline.com",
+        "port": 443,
+        "reachable": true,
+        "ms": 31.2,
+        "error": null
+      },
+      {
+        "host": "outlook.office365.com",
+        "port": 443,
+        "reachable": true,
+        "ms": 27.9,
+        "error": null
+      }
+    ]
+  },
+  "battery": {
+    "percent": 64,
+    "pluggedIn": true
+  },
+  "software": null,
+  "warnings": [
+    "Software inventory not collected (run with --include-software)."
+  ]
+}

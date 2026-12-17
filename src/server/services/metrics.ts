@@ -67,6 +67,10 @@ const ACTION_TEXT: Record<string, string> = {
   "workflow.run": "ran a workflow",
   "workflow.toggle": "changed a workflow",
   "ai.assistant": "asked the AI assistant",
+  "ai.ticket": "used AI assist on a ticket",
+  "kb.delete": "deleted a KB article",
+  "workflow.failed": "had a workflow run fail",
+  "workflow.retry": "retried a workflow run",
 };
 
 export async function getDashboardMetrics(ctx: ServiceContext): Promise<DashboardMetrics> {
@@ -82,7 +86,7 @@ export async function getDashboardMetrics(ctx: ServiceContext): Promise<Dashboar
     ctx.store.assets.list({ limit: 20_000 }),
     ctx.store.alerts.list({ where: { resolvedAt: { isNull: true } }, limit: 5000 }),
     ctx.store.workflowRuns.list({ where: { createdAt: { gte: new Date(since30).toISOString() } }, limit: 10_000 }),
-    ctx.store.auditLog.list({ orderBy: [{ field: "createdAt", dir: "desc" }], limit: 12 }),
+    ctx.store.auditLog.list({ orderBy: [{ field: "createdAt", dir: "desc" }], limit: 60 }).then((rows) => rows.filter((r) => r.action in ACTION_TEXT).slice(0, 12)),
   ]);
 
   const inWindow = (iso: string | null, from: number, to = t) => !!iso && new Date(iso).getTime() >= from && new Date(iso).getTime() < to;
@@ -181,4 +185,3 @@ export async function getDashboardMetrics(ctx: ServiceContext): Promise<Dashboar
   };
 }
 
-export { isOpenStatus };

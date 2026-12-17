@@ -68,8 +68,6 @@ export function assessHealth(r: DiagnosticReportPayload): HealthAssessment {
   return { score, health, findings, systemDrive };
 }
 
-export class DiagnosticValidationError extends Error {}
-
 export async function importDiagnosticReport(ctx: ServiceContext, raw: unknown) {
   const report = diagnosticReportSchema.parse(raw);
   const assessment = assessHealth(report);

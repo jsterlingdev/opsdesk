@@ -177,7 +177,8 @@ ${articleContext(articles)}`,
     },
     (): TroubleshootOutput => {
       const top = hits[0];
-      const strong = top && top.score > 2.5 && keywordOverlap(query, top.article) > 0.15;
+      // BM25 scores on this corpus: ~6+ is a clear topical match, ~12+ a strong one (see tests/unit/ai.test.ts).
+      const strong = top && top.score >= 6;
       if (!top || !strong) {
         return {
           likelyCause: "Not enough information to identify a likely cause.",
@@ -195,8 +196,8 @@ ${articleContext(articles)}`,
         likelyCause: top.article.summary,
         steps: extractSteps(top.article, 6),
         citations: hits.slice(0, 2).map((h) => h.article.id),
-        confidence: top.score > 6 ? "high" : "medium",
-        uncertainty: top.score > 6 ? "Steps come from the closest-matching KB article; confirm the symptoms match before acting." : "The match is partial. Verify the symptoms against the cited article before following every step.",
+        confidence: top.score >= 12 ? "high" : "medium",
+        uncertainty: top.score >= 12 ? "Steps come from the closest-matching KB article; confirm the symptoms match before acting." : "The match is partial. Verify the symptoms against the cited article before following every step.",
       };
     },
     { injectionSignals },
@@ -288,7 +289,7 @@ ${articleContext(articles)}`,
     },
     (): AssistantOutput => {
       const top = hits[0];
-      const relevant = top && top.score > 2 && keywordOverlap(contextText, top.article) > 0.1;
+      const relevant = top && (top.score >= 6 || (top.score >= 3 && keywordOverlap(contextText, top.article) > 0.2));
       const wf = suggestWorkflows(contextText);
       const diagLine = input.diagnostic
         ? input.diagnostic.findings.length
@@ -305,7 +306,7 @@ ${articleContext(articles)}`,
           suggestedWorkflows: wf,
         };
       }
-      const second = hits[1] && hits[1].score > top.score * 0.6 ? hits[1] : null;
+      const second = hits[1] && hits[1].score >= 6 && hits[1].score > top.score * 0.75 ? hits[1] : null;
       return {
         answer: [
           diagLine,
@@ -316,7 +317,7 @@ ${articleContext(articles)}`,
           .join("\n\n"),
         steps: extractSteps(top.article, 6).map((s) => (s.detail ? `${s.title} — ${s.detail}` : s.title)),
         citations: [top.article.id, ...(second ? [second.article.id] : [])],
-        confidence: top.score > 6 ? "medium" : "low",
+        confidence: top.score >= 10 ? "medium" : "low",
         uncertainty: "Demo mode uses keyword retrieval rather than a language model, so it can miss context. Check the cited article before following the steps.",
         suggestedWorkflows: wf,
       };
