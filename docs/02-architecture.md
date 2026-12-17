@@ -73,9 +73,10 @@ supabase/              SQL migrations: schema, RLS policies, seed.
 ```
 
 Rules:
-- `app/` never touches the store directly; it goes through `server/services` or `server/automation`.
-- `server/*` never imports from `next/*` except `server/auth/session.ts` and `server/http/*`, which adapt cookies and requests.
-- The client bundle never imports `server/*` (enforced with the `server-only` marker package-free convention: every server entry file imports `@/server/server-only`, which throws if evaluated in the browser).
+- Every mutation goes through `server/services` or `server/automation`, which validate, authorize and write the audit log. Server components may read the store directly through the request context (`ctx.store`) for listing pages; in Supabase mode that store carries the user's JWT, so RLS still applies.
+- `server/*` imports from `next/*` only in `server/auth/session.ts`, `server/data/index.ts` (cookies for the Supabase client) and `server/http/*`.
+- The client bundle never imports `server/*`: every server module starts with `import "server-only"`, which fails the build if a client component pulls it in.
+- `supabase/` also contains `scripts/seed-supabase.ts`'s counterpart helper migration; tests live in `tests/unit`, `tests/api` (route handlers with a cookie-jar double for `next/headers`) and `tests/e2e` (Playwright).
 
 ## 4. Data access abstraction
 
